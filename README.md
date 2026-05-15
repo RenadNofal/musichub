@@ -1,6 +1,6 @@
 # MusicHub
 
- Its a music app where you can search for songs, listen to previews, save your favorites, make playlists, and leave reviews. I used Next.js, React, Supabase, and the Deezer API to build it.
+ Its a music website where you can search for songs, listen to previews, save your favorites, make playlists, and leave reviews. I used Next.js, React, Supabase, and the Deezer API to build it.
 
 ---
 
