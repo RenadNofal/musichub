@@ -1,36 +1,113 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MusicHub
 
-## Getting Started
+ Its a music app where you can search for songs, listen to previews, save your favorites, make playlists, and leave reviews. I used Next.js, React, Supabase, and the Deezer API to build it.
 
-First, run the development server:
+---
 
+## What it does
+
+- You can browse the top trending songs on the home page
+- Search for any song or artist you want
+- Filter by genre (Pop, Rock, Hip-Hop, Electronic, R&B, Jazz)
+- Click on a song to see more info and listen to a 30 second preview
+- Add songs to your favorites or add them to a playlist
+- Leave a star rating and a comment/review for any song
+- See all your reviews in the Reviews page
+- It remembers the last 10 songs you visited (using localStorage)
+- Dark mode and light mode toggle in the navbar
+
+---
+
+## Technologies I used
+
+- Next.js (App Router)
+- React + Tailwind CSS
+- TypeScript
+- Supabase (for the database)
+- Deezer API (for the music data)
+- Lucide React (for icons)
+
+---
+
+## How to run it
+
+**1. Install the packages**
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+**2. Add your environment variables**
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+You need to create a `.env.local` file and add your Supabase keys. There's a `.env.local.example` file you can look at as a reference.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+**3. Start the app**
+```bash
+npm run dev
+```
 
-## Learn More
+Then open [http://localhost:3000](http://localhost:3000) in your browser.
 
-To learn more about Next.js, take a look at the following resources:
+> Note: If you don't have Supabase set up, the browsing and search parts still work. You just won't be able to use favorites, playlists, or reviews.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+---
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Pages
 
-## Deploy on Vercel
+- `/` — home page, shows trending songs, search bar, genre filters, and recently viewed
+- `/song/[id]` — individual song page with preview player, favorites, playlists, and reviews
+- `/playlists` — your library with favorites and playlists, you can create/edit/delete them
+- `/reviews` — shows all the reviews you've written
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+---
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## How it works (architecture)
+
+The app uses Next.js API routes as a proxy to call the Deezer API. I had to do this because Deezer doesn't allow direct browser requests (CORS issue). So all music data goes through my server first.
+
+For the database stuff (favorites, playlists, reviews), I used Supabase and called it directly from the browser using their JS client.
+
+For state management I used React Context for favorites, theme, and toast notifications. Everything else is just useState and useEffect.
+
+---
+
+## Database tables (Supabase)
+
+- `favorites` — stores the songs a user liked
+- `playlists` — stores playlist names
+- `playlist_tracks` — links songs to playlists
+- `reviews` — stores star ratings and comments
+
+The SQL file to set up the database is in `database.sql`.
+
+---
+
+## Project structure
+
+```
+musichub/
+├── app/
+│   ├── page.tsx                  # home page
+│   ├── layout.tsx                # main layout with navbar
+│   ├── globals.css               # styles
+│   ├── song/[id]/page.tsx        # song details page
+│   ├── playlists/page.tsx        # library page
+│   ├── reviews/page.tsx          # reviews page
+│   └── api/deezer/               # proxy routes for deezer
+├── components/
+│   ├── Navbar.tsx
+│   ├── TrackCard.tsx
+│   ├── GenreFilter.tsx
+│   ├── StarRating.tsx
+│   └── PlaylistModal.tsx
+├── contexts/
+│   ├── FavoritesContext.tsx
+│   ├── ThemeContext.tsx
+│   └── ToastContext.tsx
+├── hooks/
+│   └── useRecentlyViewed.ts
+├── lib/
+│   ├── types.ts
+│   └── supabase.ts
+├── database.sql
+└── .env.local.example
+```
